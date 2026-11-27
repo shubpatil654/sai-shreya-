@@ -68,8 +68,8 @@ function App() {
           {/* Luxury Sticky Navbar */}
           <Navbar />
 
-          {/* Ambient Music Player (Shehnai & Flute, User-Initiated) */}
-          <AudioPlayer />
+          {/* Ambient Music Player (Plays automatically when hero section appears after splash screen) */}
+          <AudioPlayer shouldPlay={doorsUnmounted} />
 
           {/* Main Website Sections */}
           <main>
