@@ -34,6 +34,9 @@ export const RoyalPalaceDoors = ({ isOpen, onOpen, onAnimationComplete }) => {
     let touchStartY = 0;
 
     const handleWheel = (e) => {
+      if (e.cancelable) {
+        e.preventDefault();
+      }
       // Trigger when scrolling downwards or trackpad swipe
       if (e.deltaY > 5 || Math.abs(e.deltaY) > 15) {
         triggerDoorOpen();
@@ -47,6 +50,9 @@ export const RoyalPalaceDoors = ({ isOpen, onOpen, onAnimationComplete }) => {
     };
 
     const handleTouchMove = (e) => {
+      if (e.cancelable) {
+        e.preventDefault();
+      }
       if (e.touches && e.touches[0]) {
         const currentY = e.touches[0].clientY;
         const diffY = touchStartY - currentY;
@@ -59,13 +65,16 @@ export const RoyalPalaceDoors = ({ isOpen, onOpen, onAnimationComplete }) => {
 
     const handleKeyDown = (e) => {
       if (['ArrowDown', 'PageDown', 'Space', 'Enter'].includes(e.code)) {
+        if (e.cancelable) {
+          e.preventDefault();
+        }
         triggerDoorOpen();
       }
     };
 
-    window.addEventListener('wheel', handleWheel, { passive: true });
+    window.addEventListener('wheel', handleWheel, { passive: false });
     window.addEventListener('touchstart', handleTouchStart, { passive: true });
-    window.addEventListener('touchmove', handleTouchMove, { passive: true });
+    window.addEventListener('touchmove', handleTouchMove, { passive: false });
     window.addEventListener('keydown', handleKeyDown);
 
     return () => {
@@ -86,9 +95,7 @@ export const RoyalPalaceDoors = ({ isOpen, onOpen, onAnimationComplete }) => {
           onAnimationComplete();
         }
       }}
-      className={`fixed inset-0 z-50 flex items-center justify-center bg-[#FAF7F0] overflow-hidden select-none ${
-        isOpen ? 'pointer-events-none' : 'pointer-events-auto'
-      }`}
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#FAF7F0] overflow-hidden select-none pointer-events-auto"
       onClick={triggerDoorOpen}
     >
       {/* Background Ambience & Soft Light Glow */}

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { RoyalPalaceDoors } from './sections/RoyalPalaceDoors';
 import { Hero } from './sections/Hero';
@@ -17,6 +17,31 @@ function App() {
   const [doorsOpen, setDoorsOpen] = useState(false);
   const [doorsUnmounted, setDoorsUnmounted] = useState(false);
 
+  // Lock scrolling on document/body until the splash screen doors finish opening
+  useEffect(() => {
+    if (!doorsUnmounted) {
+      document.documentElement.style.overflow = 'hidden';
+      document.body.style.overflow = 'hidden';
+      window.scrollTo(0, 0);
+
+      const preventScroll = () => {
+        if (window.scrollY !== 0) {
+          window.scrollTo(0, 0);
+        }
+      };
+      window.addEventListener('scroll', preventScroll, { passive: true });
+      return () => {
+        window.removeEventListener('scroll', preventScroll);
+        document.documentElement.style.overflow = '';
+        document.body.style.overflow = '';
+      };
+    } else {
+      document.documentElement.style.overflow = '';
+      document.body.style.overflow = '';
+      window.scrollTo(0, 0);
+    }
+  }, [doorsUnmounted]);
+
   return (
     <div className="relative min-h-screen bg-[#FAF7F0] text-[#382C25] selection:bg-[#E8D9BE] selection:text-[#382C25]">
       {/* SECTION 01: Royal Palace Doors Entrance with Shree Ganesh Stamp */}
@@ -28,10 +53,10 @@ function App() {
         />
       )}
 
-      {/* Main Royal Wedding Website Experience (Revealed as doors swing open) */}
+      {/* Main Royal Wedding Website Experience (Locked until doors finish opening) */}
       <div 
         className={`relative w-full overflow-x-hidden ${
-          !doorsOpen ? 'h-screen overflow-hidden' : ''
+          !doorsUnmounted ? 'h-screen overflow-hidden' : ''
         }`}
       >
           {/* Subtle Ambient Falling Marigold & Jasmine Petals */}
