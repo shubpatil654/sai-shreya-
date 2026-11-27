@@ -37,26 +37,26 @@ export const Hero = () => {
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8, ease: "easeOut" }}
-            className="lg:col-span-5 text-left space-y-4"
+            className="lg:col-span-5 text-center lg:text-left flex flex-col items-center lg:items-start space-y-4"
           >
             {/* Peacock Accent atop */}
-            <div className="pl-0.5">
+            <div className="flex justify-center lg:justify-start w-full">
               <RoyalPeacock className="w-14 h-14 text-gold drop-shadow-sm" />
             </div>
 
             {/* Sacred Tagline pill */}
-            <div>
+            <div className="flex justify-center lg:justify-start w-full">
               <div className="inline-flex items-center px-4 py-1.5 rounded-full border border-gold/40 bg-white/70 backdrop-blur-sm text-[#7A6232] text-xs font-serif tracking-widest uppercase shadow-sm">
                 <span>॥ ॐ श्री गणेशाय नमः ॥</span>
               </div>
             </div>
 
             {/* Main Couple Names */}
-            <div className="space-y-0.5 pt-1">
+            <div className="space-y-0.5 pt-1 text-center lg:text-left w-full">
               <h1 className="font-serif text-5xl sm:text-6xl lg:text-7xl text-[#2D231B] tracking-tight leading-none font-normal">
                 {weddingConfig.couple.groom.firstName}
               </h1>
-              <div className="font-serif italic font-light text-gold text-3xl sm:text-4xl my-1 pl-1">
+              <div className="font-serif italic font-light text-gold text-3xl sm:text-4xl my-1 text-center lg:text-left lg:pl-1">
                 &amp;
               </div>
               <h2 className="font-serif text-5xl sm:text-6xl lg:text-7xl text-[#2D231B] tracking-tight leading-none font-normal">
@@ -65,17 +65,17 @@ export const Hero = () => {
             </div>
 
             {/* Auspicious Love Birds */}
-            <div className="pt-1 pb-1">
+            <div className="pt-1 pb-1 flex justify-center lg:justify-start w-full">
               <AuspiciousParrots className="w-24 h-10 text-gold opacity-90" />
             </div>
 
             {/* Tagline */}
-            <p className="font-sans text-xs sm:text-sm text-[#5C4D43] font-light leading-relaxed max-w-sm">
+            <p className="font-sans text-xs sm:text-sm text-[#5C4D43] font-light leading-relaxed max-w-sm mx-auto lg:mx-0 text-center lg:text-left">
               {weddingConfig.tagline}
             </p>
 
             {/* Date & Location */}
-            <div className="pt-2 flex flex-wrap items-center gap-4 sm:gap-6 text-[11px] sm:text-xs font-cinzel text-[#4A3C32] tracking-wider">
+            <div className="pt-2 flex flex-wrap justify-center lg:justify-start items-center gap-3 sm:gap-6 text-[11px] sm:text-xs font-cinzel text-[#4A3C32] tracking-wider text-center lg:text-left">
               <div className="flex items-center gap-2">
                 <Calendar className="w-3.5 h-3.5 text-gold shrink-0" />
                 <span className="font-medium">26TH DECEMBER 2026</span>
@@ -87,8 +87,8 @@ export const Hero = () => {
             </div>
 
             {/* Sumuhurtham Banner Pill */}
-            <div className="pt-1">
-              <div className="w-full px-4 py-2.5 rounded-xl bg-[#FAF1E3]/80 border border-gold/30 text-left text-[11px] sm:text-xs font-cinzel tracking-widest text-[#7A5B28] font-semibold shadow-sm">
+            <div className="pt-1 w-full flex justify-center lg:justify-start">
+              <div className="w-full max-w-md px-4 py-2.5 rounded-xl bg-[#FAF1E3]/80 border border-gold/30 text-center lg:text-left text-[11px] sm:text-xs font-cinzel tracking-widest text-[#7A5B28] font-semibold shadow-sm">
                 SUMUHURTHAM: 11:45 AM (AUSPICIOUS SUMUHURTHAM)
               </div>
             </div>
