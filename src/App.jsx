@@ -4,7 +4,6 @@ import { RoyalPalaceDoors } from './sections/RoyalPalaceDoors';
 import { Hero } from './sections/Hero';
 import { Announcement } from './sections/Announcement';
 import { Story } from './sections/Story';
-import { Saptapadi } from './sections/Saptapadi';
 import { Events } from './sections/Events';
 import { Countdown } from './sections/Countdown';
 import { Venue } from './sections/Venue';
@@ -81,9 +80,6 @@ function App() {
 
             {/* Our Story Editorial Chapters */}
             <Story />
-
-            {/* Saptapadi: Seven Sacred Vows around the Holy Fire */}
-            <Saptapadi />
 
             {/* Wedding Celebrations Timeline */}
             <Events />

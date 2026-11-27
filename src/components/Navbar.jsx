@@ -17,7 +17,6 @@ export const Navbar = () => {
   const navLinks = [
     { label: "The Couple", href: "#announcement" },
     { label: "Our Story", href: "#story" },
-    { label: "The 7 Vows", href: "#saptapadi" },
     { label: "Celebrations", href: "#events" },
     { label: "Destinations", href: "#venue" },
   ];
