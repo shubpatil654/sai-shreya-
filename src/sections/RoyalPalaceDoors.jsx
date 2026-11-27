@@ -20,6 +20,9 @@ export const RoyalPalaceDoors = ({ isOpen, onOpen, onAnimationComplete }) => {
     hasTriggeredRef.current = true;
     if (typeof window !== 'undefined') {
       window.scrollTo({ top: 0, behavior: 'instant' });
+      try {
+        window.dispatchEvent(new CustomEvent('play-wedding-audio'));
+      } catch (e) {}
     }
     if (typeof navigator !== 'undefined' && navigator.vibrate) {
       try { navigator.vibrate(40); } catch (e) {}
