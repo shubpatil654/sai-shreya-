@@ -18,6 +18,9 @@ export const RoyalPalaceDoors = ({ isOpen, onOpen, onAnimationComplete }) => {
   const triggerDoorOpen = () => {
     if (hasTriggeredRef.current) return;
     hasTriggeredRef.current = true;
+    if (typeof window !== 'undefined') {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
     if (typeof navigator !== 'undefined' && navigator.vibrate) {
       try { navigator.vibrate(40); } catch (e) {}
     }
@@ -29,7 +32,7 @@ export const RoyalPalaceDoors = ({ isOpen, onOpen, onAnimationComplete }) => {
 
     const handleWheel = (e) => {
       // Trigger when scrolling downwards or trackpad swipe
-      if (e.deltaY > 10 || Math.abs(e.deltaY) > 25) {
+      if (e.deltaY > 5 || Math.abs(e.deltaY) > 15) {
         triggerDoorOpen();
       }
     };
@@ -45,7 +48,7 @@ export const RoyalPalaceDoors = ({ isOpen, onOpen, onAnimationComplete }) => {
         const currentY = e.touches[0].clientY;
         const diffY = touchStartY - currentY;
         // User swiped finger upwards (scrolling content down)
-        if (diffY > 15 || Math.abs(diffY) > 25) {
+        if (diffY > 10 || Math.abs(diffY) > 20) {
           triggerDoorOpen();
         }
       }
@@ -71,22 +74,31 @@ export const RoyalPalaceDoors = ({ isOpen, onOpen, onAnimationComplete }) => {
   }, []);
 
   return (
-    <div 
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#FAF7F0] overflow-hidden select-none pointer-events-auto"
+    <motion.div 
+      initial={{ opacity: 1 }}
+      animate={isOpen ? { opacity: 0 } : { opacity: 1 }}
+      transition={{ duration: 0.7, delay: 0.45, ease: "easeInOut" }}
+      onAnimationComplete={() => {
+        if (isOpen && onAnimationComplete) {
+          onAnimationComplete();
+        }
+      }}
+      className={`fixed inset-0 z-50 flex items-center justify-center bg-[#FAF7F0] overflow-hidden select-none ${
+        isOpen ? 'pointer-events-none' : 'pointer-events-auto'
+      }`}
       onClick={triggerDoorOpen}
     >
       {/* Background Ambience & Soft Light Glow */}
-      <div className="absolute inset-0 bg-[#FAF7F0] pointer-events-none" />
+      <motion.div 
+        animate={isOpen ? { opacity: 0 } : { opacity: 1 }}
+        transition={{ duration: 0.5, delay: 0.3 }}
+        className="absolute inset-0 bg-[#FAF7F0] pointer-events-none" 
+      />
 
       {/* Main Perspective Scene Container */}
       <motion.div 
-        animate={isOpen ? { scale: 1.35, opacity: 0 } : { scale: 1, opacity: 1 }}
-        transition={{ duration: 1.2, delay: 0.9, ease: [0.22, 1, 0.36, 1] }}
-        onAnimationComplete={() => {
-          if (isOpen && onAnimationComplete) {
-            onAnimationComplete();
-          }
-        }}
+        animate={isOpen ? { scale: 1.4, opacity: 0 } : { scale: 1, opacity: 1 }}
+        transition={{ duration: 0.8, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
         className="relative w-full max-w-[500px] sm:max-w-[560px] md:max-w-[620px] aspect-[1200/2133] max-h-screen flex items-center justify-center"
       >
         
@@ -201,6 +213,6 @@ export const RoyalPalaceDoors = ({ isOpen, onOpen, onAnimationComplete }) => {
         </div>
 
       </motion.div>
-    </div>
+    </motion.div>
   );
 };

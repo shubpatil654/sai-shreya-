@@ -9,10 +9,10 @@
 
 export const weddingConfig = {
   // Brand & Metadata
-  projectName: "THE ETERNAL VOW",
-  edition: "Royal Heritage Edition",
+  projectName: "A Love Beyond Forever",
+  edition: "",
   hashtag: "#SaiWedsShreya",
-  tagline: "Two souls united by sacred Vedic vows, blessed by eternal constellations",
+  tagline: "Under the blessing of the heavens, two souls begin their forever",
 
   // The Couple
   couple: {
@@ -20,8 +20,8 @@ export const weddingConfig = {
     groom: {
       firstName: "Sai",
       fullName: "Sai Hishobkar",
-      parentNames: "Son of Smt. Jayashri & Sri Shripad Arjunrao Hishobkar of Belgaum",
-      grandParentNames: "Grandson of Late Mrs. & Mr. Arjunrao Hishobkar and Mrs. & Mr. Balaram Patil",
+      parentNames: "Son of Smt. Jayashri & Sri Shripad Arjunrao Hishobkar",
+      grandParentNames: "Grandson of Late Mr. & Mrs. Arjunrao Hishobkar and Mr. & Mrs. Balaram Patil",
       gothram: "Koundinya Gotram",
       instagram: "@saihishobkar",
     },
@@ -62,11 +62,15 @@ export const weddingConfig = {
 
   // Visual Assets
   assets: {
-    heroImage: "/images/couple-hero.jpg",
+    heroImage: "/images/couple-hands.jpg",
+    couplePortrait: "/images/couple-hero.jpg",
+    coupleHandsImage: "/images/couple-hands.jpg",
     venueImage: "/images/venue-palace.jpg",
     ogImage: "/images/og-wedding.jpg",
-    audioTrack: "/music/ambient-romance.mp3",
-    audioTitle: "Nadaswaram & Shehnai — Raga Kalyani & Gambheera Nattai",
+    audioTrack: "/music/jahaan.mp3",
+    audioTitle: "Jahaan • Lost Stories & Jai Dhir",
+    youtubeVideoId: "I_FOdK8C8dE",
+    youtubeUrl: "https://www.youtube.com/watch?v=I_FOdK8C8dE",
   },
 
   // Section 01 & 03 — Announcements & Invitations
@@ -75,8 +79,6 @@ export const weddingConfig = {
     heading: "Shubh Vivah",
     formalInvitation: 
       "Together with our revered elders and families, Sai Hishobkar and Shreya Shanbhag joyfully request the honour of your auspicious presence and blessings at their wedding celebration.",
-    familyNote:
-      "With the divine grace of Lord Ganesha and our Kuladevatas, the Hishobkar and Shanbhag families invite you to join the wedding celebration at Pai Resorts, Belgaum.",
     quote: 
       "“Dharmecha, Arthecha, Kaamecha, Mokshecha... I promise to be with you in spiritual duty, righteous wealth, selfless love, and eternal liberation.”",
   },
@@ -86,32 +88,32 @@ export const weddingConfig = {
     {
       id: "chapter-1",
       number: "01",
-      title: "The Serendipitous Meeting",
-      subtitle: "Autumn in Kyoto, 2021",
+      title: "Just Friends… Or So They Thought!",
+      subtitle: "Chapter 01 • The Beginning",
       description:
-        "What was meant to be a chance meeting under the golden ginkgo trees of Kyoto turned into a ten-hour conversation on temple architecture, classical music, and life. As twilight fell over the Kamogawa river, they both sensed that destiny had quietly rearranged their constellations.",
-      image: "/images/story-1.jpg",
-      quote: "Some souls simply recognize each other across time.",
+        "It all started with friendship, silly talks, endless teasing, and a bond that neither of them knew would turn into something special!",
+      image: "/images/story-chapter-1.jpg",
+      quote: "Best friends make the sweetest love stories.",
     },
     {
       id: "chapter-2",
       number: "02",
-      title: "The Shared Odyssey",
-      subtitle: "Four Years of Adventures & Belonging",
+      title: "Oops… We Fell in Love!",
+      subtitle: "Chapter 02 • The Spark",
       description:
-        "Through late-night drives along the coast, shared cups of fragrant degree filter coffee at dawn, and quiet moments between bustling city lights, their bond deepened into an unshakeable home. In each other, they found their fiercest cheerleader and gentlest sanctuary.",
-      image: "/images/story-3.jpg",
-      quote: "Love is not gazing at each other, but looking outward together in the same direction.",
+        "Somewhere between the laughs, late-night talks, and stolen moments, friendship took a romantic turn… and two best friends became each other’s favourite person!",
+      image: "/images/story-chapter-2.jpg",
+      quote: "Two best friends, one beautiful forever.",
     },
     {
       id: "chapter-3",
       number: "03",
-      title: "The Sacred Promise",
-      subtitle: "A Quiet Dusk at Lake Pichola, 2025",
+      title: "Plot Twist — Families Said YES!",
+      subtitle: "Chapter 03 • The Blessing",
       description:
-        "On a private wooden boat bathed in amber candlelight and the soft ripples of Lake Pichola, Sai knelt with a family heirloom ring. Surrounded by floating lotus blossoms and ancient domes, Shreya spoke the most joyful 'Yes' of her life.",
-      image: "/images/story-2.jpg",
-      quote: "Here begins our forever, written in stars and gold.",
+        "With butterflies in their stomachs, they told their families about each other… and guess what? Two families happily gave their love story a big thumbs-up!",
+      image: "/images/story-chapter-3.jpg",
+      quote: "Blessed by our families, sealed with boundless love.",
     },
   ],
 
@@ -216,7 +218,9 @@ export const weddingConfig = {
       date: "Friday, 25th December 2026",
       time: "6:00 PM onwards",
       venue: "Pai Resorts, Belgaum",
+      googleMapsUrl: "https://maps.google.com/?q=Pai+Resorts+Belgaum",
       image: "/images/event-sangeet.jpg",
+      aspect: "aspect-[3/4]",
       accentColor: "#A67C37",
     },
     {
@@ -226,7 +230,9 @@ export const weddingConfig = {
       date: "Saturday, 26th December 2026",
       time: "Muhurtham at 11:45 AM",
       venue: "Pai Resorts, Belgaum",
+      googleMapsUrl: "https://maps.google.com/?q=Pai+Resorts+Belgaum",
       image: "/images/event-ceremony.jpg",
+      aspect: "aspect-[4/5]",
       accentColor: "#9E8148",
     },
     {
@@ -236,7 +242,9 @@ export const weddingConfig = {
       date: "Monday, 28th December 2026",
       time: "7:00 PM onwards",
       venue: "Shagun Gardens, Belgaum",
+      googleMapsUrl: "https://maps.app.goo.gl/6SMhdvPFghzLSCCq6",
       image: "/images/event-reception.jpg",
+      aspect: "aspect-[3/2]",
       accentColor: "#5A4434",
     },
   ],
@@ -308,7 +316,37 @@ export const weddingConfig = {
     },
   ],
 
-  // Venue Information — PAI RESORTS, BELGAUM
+  // Venue Destinations
+  venues: [
+    {
+      id: "pai-resorts",
+      tag: "Sangeet & Sacred Ceremony",
+      name: "PAI RESORTS",
+      city: "Belgaum, Karnataka, India",
+      address: "Pai Resorts, PB Road, Belgaum, Karnataka 590001",
+      googleMapsUrl: "https://maps.google.com/?q=Pai+Resorts+Belgaum",
+      image: "/images/venue-palace.jpg",
+      airportDistance: "Belagavi Airport (IXG) — 18 km (approx. 30 mins)",
+      railwayDistance: "Belagavi Railway Station — 8 km (approx. 20 mins)",
+      eventsCovered: "Shreemant Poojan, Sangeet Night & The Wedding Ceremony",
+      description: "A serene resort retreat nestled amidst tranquil greens, hosting the holy wedding rituals and musical celebrations with grand South Indian royal hospitality.",
+    },
+    {
+      id: "shagun-gardens",
+      tag: "Grand Reception Gala",
+      name: "SHAGUN GARDENS",
+      city: "Belgaum, Karnataka, India",
+      address: "Khanapur Road, Udyambag, Belagavi (Belgaum), Karnataka 590008",
+      googleMapsUrl: "https://maps.app.goo.gl/6SMhdvPFghzLSCCq6",
+      image: "/images/venue-shagun.jpg",
+      airportDistance: "Belagavi Airport (IXG) — 16 km (approx. 25 mins)",
+      railwayDistance: "Belagavi Railway Station — 6 km (approx. 15 mins)",
+      eventsCovered: "The Grand Wedding Reception Celebration (Monday, 28th Dec)",
+      description: "A magnificent celebratory venue adorned with glowing chandeliers, luminous arches, and lush open lawns for an unforgettable evening of dinner, music, and joy.",
+    },
+  ],
+
+  // Venue Information — PAI RESORTS, BELGAUM (Primary & Accommodations)
   venue: {
     name: "PAI RESORTS",
     city: "Belgaum, Karnataka, India",
@@ -328,9 +366,6 @@ export const weddingConfig = {
     message: "We Seek Your Auspicious Ashirwad",
     signoff: "With Immense Love, Gratitude & Reverence,",
     familySignoff: "The Hishobkar & Shanbhag Families",
-    compliments: "With Best Compliments from Grandparents, Uncles, Aunts, Sisters, Brothers, and loving Little Ones.",
-    blessingQuote: "“स्वस्ति न इन्द्रो वृद्धश्रवाः स्वस्ति नः पूषा विश्ववेदाः । स्वस्ति नस्तार्क्ष्यो अरिष्टनेमिः स्वस्ति नो बृहस्पतिर्दधातु ॥”",
-    blessingEnglish: "May the divine forces bestow peace, longevity, prosperity, and eternal harmony upon this sacred union.",
   },
 
   // Color Tokens

@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { weddingConfig } from '../data/weddingConfig';
 import { SectionDivider, SouthIndianToran, TempleZariBorder } from '../components/Ornaments';
-import { Calendar, Clock, MapPin, Check } from 'lucide-react';
+import { Calendar, Clock, MapPin, Check, Navigation } from 'lucide-react';
 
 export const Events = () => {
   const [copiedEventId, setCopiedEventId] = useState(null);
@@ -79,8 +79,8 @@ export const Events = () => {
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
                   
                   {/* Event Visual (lg:col-span-6) */}
-                  <div className={`lg:col-span-6 ${isReversed ? 'lg:order-2' : 'lg:order-1'}`}>
-                    <div className="relative rounded-2xl overflow-hidden aspect-[16/10] bg-champagne-light shadow-md">
+                  <div className={`lg:col-span-6 ${isReversed ? 'lg:order-2' : 'lg:order-1'} flex justify-center`}>
+                    <div className={`relative rounded-2xl overflow-hidden ${event.aspect || 'aspect-[16/10]'} max-h-[520px] w-full bg-champagne-light shadow-md border border-gold/30`}>
                       <img
                         src={event.image}
                         alt={event.title}
@@ -132,6 +132,17 @@ export const Events = () => {
                       >
                         Add to Calendar
                       </a>
+                      {event.googleMapsUrl && (
+                        <a
+                          href={event.googleMapsUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="px-5 py-2 rounded-full border border-gold/60 text-espresso hover:bg-gold hover:text-white font-sans text-xs tracking-widest uppercase transition-colors duration-300 flex items-center gap-1.5"
+                        >
+                          <Navigation className="w-3.5 h-3.5 text-gold" />
+                          <span>Directions</span>
+                        </a>
+                      )}
                       <button
                         onClick={() => handleCopyVenue(event)}
                         className="px-5 py-2 rounded-full border border-gold/30 text-espresso/80 hover:text-espresso hover:border-gold font-sans text-xs tracking-widest uppercase transition-colors duration-300 flex items-center gap-1.5"

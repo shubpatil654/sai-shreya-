@@ -54,10 +54,6 @@ export const Announcement = () => {
           <p className="text-base sm:text-lg font-serif italic text-espresso">
             {weddingConfig.announcement.formalInvitation}
           </p>
-
-          <p className="text-xs sm:text-sm leading-relaxed text-espresso/70">
-            {weddingConfig.announcement.familyNote}
-          </p>
         </motion.div>
 
         {/* Family Lineage Cards */}

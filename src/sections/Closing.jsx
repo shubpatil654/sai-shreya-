@@ -45,10 +45,6 @@ export const Closing = () => {
           <h2 className="font-serif italic text-4xl sm:text-6xl text-white">
             {weddingConfig.couple.jointNames}
           </h2>
-
-          <p className="font-sans text-xs tracking-widest uppercase text-champagne/70">
-            {weddingConfig.date.primaryDate} &bull; {weddingConfig.venue.city}
-          </p>
         </div>
 
         <div className="flex items-center justify-center gap-4 my-6">
@@ -57,15 +53,6 @@ export const Closing = () => {
           <div className="h-[1px] w-20 bg-gradient-to-l from-transparent to-gold/50" />
         </div>
 
-        {/* Vedic Peace Blessing Mantra */}
-        <div className="space-y-2 max-w-xl mx-auto">
-          <p className="font-serif italic text-lg sm:text-xl text-gold-light font-medium leading-relaxed">
-            {weddingConfig.closing.blessingQuote}
-          </p>
-          <p className="font-sans text-xs text-ivory-200/70 font-light leading-relaxed">
-            {weddingConfig.closing.blessingEnglish}
-          </p>
-        </div>
 
         {/* Traditional With Best Compliments */}
         <div className="pt-6 space-y-2 border-t border-white/10 max-w-md mx-auto">
@@ -74,9 +61,6 @@ export const Closing = () => {
           </p>
           <p className="font-serif italic text-xl text-gold">
             {weddingConfig.closing.familySignoff}
-          </p>
-          <p className="font-sans text-xs text-ivory-300/70 italic pt-1">
-            {weddingConfig.closing.compliments}
           </p>
         </div>
 
@@ -91,13 +75,10 @@ export const Closing = () => {
           </button>
         </div>
 
-        {/* Footer Copyright */}
-        <div className="pt-8 text-[11px] font-sans text-ivory-300/40 tracking-wider">
+        {/* Footer Note */}
+        <div className="pt-8 text-xs font-cinzel tracking-widest uppercase text-champagne/60">
           <p>
-            {weddingConfig.projectName} &bull; {weddingConfig.edition}
-          </p>
-          <p className="mt-1 text-gold/40">
-            Curated with eternal love, tradition, and artistic devotion.
+            {weddingConfig.projectName}
           </p>
         </div>
 

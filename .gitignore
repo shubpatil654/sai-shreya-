@@ -23,3 +23,7 @@ scratch
 *.njsproj
 *.sln
 *.sw?
+
+# Root temporary downloads
+/Jahaan-SnapYT.App.mp3
+/WhatsApp Image*.jpeg

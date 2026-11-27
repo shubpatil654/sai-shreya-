@@ -16,7 +16,7 @@ export const BlessingsWall = () => {
   const initialBlessings = [
     {
       id: "blessing-1",
-      name: "Mrs. & Mr. Balaram Patil",
+      name: "Mr. & Mrs. Balaram Patil",
       relation: "Grandparents",
       message: "Chiranjeeva Sukhee Bhava! May Lord Ganesha and our Kuladevatas shower boundless health, prosperity, and peace upon Sai & Shreya for a hundred autumns.",
       date: "Family Elders",

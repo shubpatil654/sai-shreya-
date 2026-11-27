@@ -19,7 +19,7 @@ export const Navbar = () => {
     { label: "Our Story", href: "#story" },
     { label: "The 7 Vows", href: "#saptapadi" },
     { label: "Celebrations", href: "#events" },
-    { label: "The Venue", href: "#venue" },
+    { label: "Destinations", href: "#venue" },
   ];
 
   const handleLinkClick = (e, href) => {
@@ -56,13 +56,13 @@ export const Navbar = () => {
         </a>
 
         {/* Desktop Links */}
-        <div className="hidden lg:flex items-center space-x-7">
+        <div className="hidden lg:flex items-center space-x-8">
           {navLinks.map((link) => (
             <a
               key={link.label}
               href={link.href}
               onClick={(e) => handleLinkClick(e, link.href)}
-              className="font-sans text-xs uppercase tracking-widest text-espresso/80 hover:text-gold transition-colors relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1px] after:bg-gold hover:after:w-full after:transition-all after:duration-300"
+              className="font-sans text-xs uppercase tracking-widest text-[#4A3C32] hover:text-gold transition-colors relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1px] after:bg-gold hover:after:w-full after:transition-all after:duration-300"
             >
               {link.label}
             </a>
@@ -74,9 +74,9 @@ export const Navbar = () => {
           <a
             href="#events"
             onClick={(e) => handleLinkClick(e, '#events')}
-            className="relative px-5 py-2 rounded-full border border-gold/60 bg-[#FAF7F0]/60 hover:bg-gold hover:text-white text-espresso font-sans text-xs uppercase tracking-widest transition-all duration-300 shadow-sm hover:shadow-luxury flex items-center gap-1.5"
+            className="relative px-6 py-2 rounded-full border border-gold/70 bg-transparent hover:bg-gold hover:text-white text-[#382C25] font-sans text-xs uppercase tracking-widest transition-all duration-300 shadow-sm flex items-center"
           >
-            <span>Celebrations</span>
+            <span>CELEBRATIONS</span>
           </a>
         </div>
 

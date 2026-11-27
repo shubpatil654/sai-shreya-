@@ -364,39 +364,194 @@ export const LotusUrli = ({ className = "w-16 h-12 text-gold" }) => {
 };
 
 /**
- * Traditional South Indian Mango Leaf & Coconut Fronds Arch Toranam
+ * Traditional South Indian Temple Wall Sconce / Frame Diya Lamp
+ * Mounted on the left and right sides of the wedding portrait frame
  */
-export const SouthIndianToran = ({ className = "w-full" }) => {
+export const FrameDiya = ({ className = "w-8 h-20 text-gold" }) => {
   return (
-    <div className={`overflow-hidden flex justify-center ${className}`}>
-      <svg viewBox="0 0 1000 65" fill="none" className="w-full max-w-5xl h-14" preserveAspectRatio="none">
-        <path d="M0 12 Q250 24 500 12 Q750 24 1000 12" stroke="#854D0E" strokeWidth="2.5" strokeDasharray="3 2" />
+    <svg viewBox="0 0 44 110" fill="none" className={className}>
+      {/* Wall Bracket & Plate */}
+      <rect x="2" y="48" width="6" height="24" rx="2" fill="#B69A62" stroke="#854D0E" strokeWidth="0.8" />
+      <path d="M8 58 Q18 58 20 66" stroke="#B69A62" strokeWidth="2.5" strokeLinecap="round" />
+      
+      {/* Base & Lower Ornament */}
+      <ellipse cx="22" cy="98" rx="10" ry="3.5" fill="#B69A62" stroke="#854D0E" strokeWidth="0.8" />
+      <path d="M16 98 L18 84 H26 L28 98 Z" fill="#C5A869" stroke="#854D0E" strokeWidth="0.8" />
+      <circle cx="22" cy="84" r="3.5" fill="#D4AF37" stroke="#854D0E" strokeWidth="0.8" />
+
+      {/* Main Central Stem */}
+      <path d="M20 84 L21 54 H23 L24 84 Z" fill="#C5A869" stroke="#854D0E" strokeWidth="0.8" />
+      <circle cx="22" cy="54" r="4" fill="#D4AF37" stroke="#854D0E" strokeWidth="0.8" />
+
+      {/* Oil Basin / Diya Cup */}
+      <path d="M8 44 Q22 55 36 44 C34 39 28 37 22 37 C16 37 10 39 8 44 Z" fill="#C5A869" stroke="#854D0E" strokeWidth="1.2" />
+      <ellipse cx="22" cy="41" rx="14" ry="4" fill="#D4AF37" stroke="#854D0E" strokeWidth="0.8" />
+      <ellipse cx="22" cy="41" rx="10" ry="2.5" fill="#F59E0B" fillOpacity="0.4" />
+
+      {/* Glowing Diya Flame */}
+      <g transform="translate(22, 28)">
+        {/* Flame glow aura */}
+        <circle cx="0" cy="0" r="10" fill="#F59E0B" fillOpacity="0.25" className="animate-pulse" />
+        {/* Outer flame */}
+        <path 
+          d="M0 8 C-4 2 -5 -6 0 -15 C5 -6 4 2 0 8 Z" 
+          fill="url(#frameDiyaFlame)" 
+          className="animate-pulse"
+        />
+        {/* Inner flame core */}
+        <path 
+          d="M0 7 C-2 3 -2 -3 0 -9 C2 -3 2 3 0 7 Z" 
+          fill="#FEF08A" 
+        />
+      </g>
+
+      <defs>
+        <linearGradient id="frameDiyaFlame" x1="0%" y1="100%" x2="0%" y2="0%">
+          <stop offset="0%" stopColor="#EA580C" />
+          <stop offset="50%" stopColor="#F59E0B" />
+          <stop offset="100%" stopColor="#FEF08A" />
+        </linearGradient>
+      </defs>
+    </svg>
+  );
+};
+
+/**
+ * Vertical Hanging Jasmine, Marigold, Ruby & Bell Garland (Poola Danda)
+ * Full viewport height vertical borders on left and right edges
+ */
+export const SideGarland = ({ className = "h-full w-6 text-gold" }) => {
+  return (
+    <svg 
+      viewBox="0 0 28 800" 
+      fill="none" 
+      className={`${className} pointer-events-none drop-shadow-sm`}
+      preserveAspectRatio="none"
+    >
+      {/* Central Golden Thread */}
+      <line x1="14" y1="0" x2="14" y2="800" stroke="#B69A62" strokeWidth="1" strokeDasharray="2 3" opacity="0.7" />
+      
+      {[...Array(32)].map((_, i) => {
+        const y = i * 25 + 14;
+        const mod = i % 8;
+
+        if (mod === 0) {
+          // Ruby Red Gem / Bead
+          return (
+            <g key={i} transform={`translate(14, ${y})`}>
+              <circle cx="0" cy="0" r="5" fill="#991B1B" />
+              <circle cx="0" cy="0" r="3.2" fill="#DC2626" />
+              <circle cx="-1.2" cy="-1.2" r="1.2" fill="#FCA5A5" />
+            </g>
+          );
+        }
+
+        if (mod === 3 || mod === 6) {
+          // Golden Marigold Flower
+          return (
+            <g key={i} transform={`translate(14, ${y})`}>
+              <circle cx="0" cy="0" r="5.5" fill="#D97706" />
+              <circle cx="0" cy="0" r="3.8" fill="#F59E0B" />
+              <circle cx="0" cy="0" r="1.8" fill="#FEF08A" />
+            </g>
+          );
+        }
+
+        if (mod === 4) {
+          // Small Golden Temple Bell
+          return (
+            <g key={i} transform={`translate(14, ${y - 4})`}>
+              <polygon points="-4,0 4,0 5.5,8 -5.5,8" fill="#D4AF37" stroke="#B69A62" strokeWidth="0.5" />
+              <circle cx="0" cy="9.5" r="1.6" fill="#B69A62" />
+            </g>
+          );
+        }
+
+        // White Jasmine Pearls (clusters)
+        return (
+          <g key={i} transform={`translate(14, ${y})`}>
+            <ellipse cx="-2.5" cy="0" rx="2.5" ry="1.8" fill="#FAF7F0" stroke="#E5E7EB" strokeWidth="0.4" />
+            <ellipse cx="2.5" cy="0" rx="2.5" ry="1.8" fill="#FAF7F0" stroke="#E5E7EB" strokeWidth="0.4" />
+            <circle cx="0" cy="0" r="2.2" fill="#FFFFFF" stroke="#E5E7EB" strokeWidth="0.4" />
+            <circle cx="0" cy="0.8" r="0.8" fill="#FEF08A" />
+          </g>
+        );
+      })}
+    </svg>
+  );
+};
+
+/**
+ * Exact Hanging Toran with Mango Leaves, Orange Marigolds, Red Beads and Gold Bells
+ * Spanning the upper horizontal region under the navbar
+ */
+export const HangingToran = ({ className = "w-full" }) => {
+  // 12 Mango Leaf nodes
+  const nodes = [40, 115, 190, 265, 340, 415, 490, 565, 640, 715, 790, 860];
+  
+  return (
+    <div className={`overflow-visible flex justify-center ${className}`}>
+      <svg viewBox="0 0 900 65" fill="none" className="w-full max-w-4xl h-14 overflow-visible" preserveAspectRatio="xMidYMid meet">
+        {/* Subtle Sagging Rope with Dashes */}
+        <path 
+          d="M 15 14 Q 450 20 885 14" 
+          stroke="#78350F" 
+          strokeWidth="1.8" 
+          strokeDasharray="2.5 3" 
+          strokeLinecap="round"
+        />
         
-        {[50, 150, 250, 350, 450, 550, 650, 750, 850, 950].map((x, i) => (
-          <g key={i} transform={`translate(${x}, 14)`}>
-            <path d="M0 0 C-7 14 -5 32 0 42 C5 32 7 14 0 0 Z" fill="#15803D" stroke="#14532D" strokeWidth="0.8" />
-            <line x1="0" y1="0" x2="0" y2="38" stroke="#166534" strokeWidth="0.5" />
-            <path d="M-2 0 C-12 12 -10 26 -4 34 C-1 26 -1 12 -2 0 Z" fill="#16A34A" stroke="#14532D" strokeWidth="0.6" opacity="0.9" />
-            <path d="M2 0 C12 12 10 26 4 34 C1 26 1 12 2 0 Z" fill="#16A34A" stroke="#14532D" strokeWidth="0.6" opacity="0.9" />
-            <circle cx="0" cy="5" r="7" fill="#D97706" />
-            <circle cx="0" cy="5" r="4.5" fill="#F59E0B" />
-            <circle cx="0" cy="2" fill="#FEF08A" />
+        {/* Mango Leaves with Marigolds */}
+        {nodes.map((x, i) => (
+          <g key={`leaf-${i}`} transform={`translate(${x}, 14)`}>
+            {/* Hanging Mango Leaf */}
+            <path 
+              d="M0 0 C-7 14 -6 34 0 44 C6 34 7 14 0 0 Z" 
+              fill="#15803D" 
+              stroke="#14532D" 
+              strokeWidth="0.8" 
+            />
+            {/* Center leaf spine */}
+            <line x1="0" y1="0" x2="0" y2="40" stroke="#166534" strokeWidth="0.6" />
+            {/* Inner lighter green sheen */}
+            <path 
+              d="M-1 2 C-5 12 -4 28 0 36 C4 28 5 12 1 2 Z" 
+              fill="#22C55E" 
+              fillOpacity="0.4" 
+            />
+
+            {/* Orange Marigold Blossom at base of leaf */}
+            <circle cx="0" cy="2" r="6" fill="#D97706" />
+            <circle cx="0" cy="2" r="4.2" fill="#F59E0B" />
+            <circle cx="0" cy="1" r="2.2" fill="#FEF08A" />
           </g>
         ))}
 
-        {[100, 200, 300, 400, 500, 600, 700, 800, 900].map((x, i) => (
-          <g key={i} transform={`translate(${x}, 17)`}>
-            <circle cx="0" cy="4" r="3" fill="#FAF7F0" stroke="#EDE5D8" strokeWidth="0.5" />
-            <circle cx="0" cy="11" r="3" fill="#FAF7F0" stroke="#EDE5D8" strokeWidth="0.5" />
-            <circle cx="0" cy="18" r="3" fill="#DC2626" />
-            <line x1="0" y1="21" x2="0" y2="28" stroke="#B69A62" strokeWidth="0.8" />
-            <polygon points="-3,28 3,28 4,34 -4,34" fill="#D4AF37" />
-            <circle cx="0" cy="35" r="1.2" fill="#B69A62" />
-          </g>
-        ))}
+        {/* In-between nodes: Red bead and golden bell */}
+        {nodes.slice(0, -1).map((x, i) => {
+          const midX = (x + nodes[i + 1]) / 2;
+          return (
+            <g key={`bell-${i}`} transform={`translate(${midX}, 16)`}>
+              {/* Vertical string */}
+              <line x1="0" y1="0" x2="0" y2="18" stroke="#854D0E" strokeWidth="0.75" />
+              {/* Red Bead */}
+              <circle cx="0" cy="6" r="2.2" fill="#DC2626" />
+              {/* Golden Bell */}
+              <polygon points="-3.2,18 3.2,18 4.2,25 -4.2,25" fill="#D4AF37" stroke="#B69A62" strokeWidth="0.5" />
+              <circle cx="0" cy="26.5" r="1.2" fill="#B69A62" />
+            </g>
+          );
+        })}
       </svg>
     </div>
   );
+};
+
+/**
+ * Traditional South Indian Mango Leaf & Coconut Fronds Arch Toranam (Legacy alias)
+ */
+export const SouthIndianToran = ({ className = "w-full" }) => {
+  return <HangingToran className={className} />;
 };
 
 /**

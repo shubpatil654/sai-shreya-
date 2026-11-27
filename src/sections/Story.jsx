@@ -47,7 +47,7 @@ export const Story = () => {
             transition={{ delay: 0.2 }}
             className="font-sans text-xs sm:text-sm text-espresso/70 tracking-wider uppercase"
           >
-            From quiet beginnings in Kyoto to a sacred lifetime promise in Belgaum
+            A journey of shared laughter, enduring love, and joyful family blessings
           </motion.p>
         </div>
 
@@ -76,14 +76,14 @@ export const Story = () => {
                     }`} />
                     
                     {/* Image container */}
-                    <div className="relative rounded-xl overflow-hidden shadow-luxury aspect-[4/3] bg-champagne-light">
+                    <div className="relative rounded-2xl overflow-hidden shadow-luxury aspect-[141/100] bg-gradient-to-br from-[#FFFDF9] to-[#F6F0E4] border border-gold/40 p-2.5 sm:p-3.5 flex items-center justify-center">
                       <img
                         src={chapter.image}
                         alt={chapter.title}
-                        className="w-full h-full object-cover object-center transform group-hover:scale-105 transition-transform duration-1000 ease-out"
+                        className="w-full h-full object-cover object-center rounded-xl transform group-hover:scale-[1.02] transition-transform duration-700 ease-out shadow-sm"
                         loading="lazy"
                       />
-                      <div className="absolute inset-0 bg-espresso/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                      <div className="absolute inset-0 bg-gold/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none rounded-2xl" />
                     </div>
 
                     {/* Chapter index watermark badge */}
