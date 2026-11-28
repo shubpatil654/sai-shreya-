@@ -29,7 +29,7 @@ export const weddingConfig = {
       firstName: "Shreya",
       fullName: "Shreya Shanbhag",
       parentNames: "Daughter of Smt. Pavitra & Sri Venkatesh Shantaram Shanbhag",
-      grandParentNames: "Granddaughter of Late Mr. & Mrs. Shantaram Dasappa Shanbhag and Mr. & Mrs. Vaman Bhat",
+      grandParentNames: "Granddaughter of Late Mr. & Mrs. Shantaram Dasappa Shanbhag and Late Mr. & Mrs. Vaman Bhat",
       gothram: "Kashyapa Gotram",
       instagram: "@shreyashanbhag",
     },
